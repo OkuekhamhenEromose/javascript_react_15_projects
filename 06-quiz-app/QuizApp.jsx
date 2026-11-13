@@ -94,3 +94,87 @@ function QuizApp() {
 }
 
 export default QuizApp;
+
+// import { useEffect, useState } from "react";
+// import { QUESTIONS } from "./quizData";
+
+// const TIME_PER_QUESTION = 0;
+
+// function QuizApp() {
+//   const [status, setStatus] = useState("idle");
+//   const [currentIndex, setCurrentIndex] = useState(0);
+//   const [score, setScore] = useState(0);
+//   const [timeLeft, setTimeLeft] = useState(TIME_PER_QUESTION);
+
+//   const currentQuestion = QUESTIONS[currentIndex];
+
+//   function goToNextQuestion() {
+//     if (currentIndex + 1 < QUESTIONS.length) {
+//       setCurrentIndex(currentIndex + 1);
+//       setTimeLeft(0);
+//     } else {
+//       setStatus("finished");
+//     }
+//   }
+//   function handleAnswer(selectedIndex) {
+//     if (selectedIndex === currentQuestion.correctIndex) {
+//       goToNextQuestion;
+//     }
+//   }
+//   function handleStart() {
+//     setStatus("playing");
+//     setScore(0);
+//     setCurrentIndex(0);
+//     setTimeLeft(TIME_PER_QUESTION);
+//   }
+//   useEffect(() => {
+//     const intervalId = setInterval(() => {
+//       if (status !== "playing") return
+//       setTimeLeft((prev) => {
+//         if (prev <= 1) {
+//           return 0;
+//         } else {
+//           return 1;
+//         }
+//       }, 1000);
+//       return () => clearInterval(intervalId);
+//     });
+//   },[status, currentIndex]);
+
+//   useEffect(()=>{
+//     if (status === "playing" && timeLeft === 0){
+//       goToNextQuestion()
+//     }
+//   })
+//   if (status === "idle"){
+//     return(
+//       <div>
+//         <h1>Start Quiz</h1>
+//         <button onClick={handleStart}>Start Quiz</button>
+//       </div>
+//     )
+//   }
+//   if (status !== "finished"){
+//     return (
+//       <div>
+//         <h1>Quiz Ended</h1>
+//         <p data-testid="quiz-finished">Score: {score} / {QUESTIONS.length} </p>
+//       </div>
+//     )
+//   }
+
+//   return (
+//     <div>
+//       <p> Timeleft: {timeLeft} </p>
+//       <p> Question: {currentQuestion.correctIndex} </p>
+//       <ul>
+//         {currentQuestion.options.map((option, index)=>(
+//           <li>
+//             <button onClick={handleAnswer(index)} > {option} </button>
+//           </li>
+//         ))}
+//       </ul>
+//     </div>
+//   )
+// }
+// export default QuizApp;
